@@ -274,6 +274,7 @@ def render(fig: dict, rows: list[dict], stamp: str) -> str:
     out.append(
         f'<a href="https://github.com/{USER}">GitHub</a> · '
         f'<a href="https://www.npmjs.com/~booyaka">npm</a> · '
+        f'<a href="https://github.com/sponsors/{USER}">Sponsor</a> · '
         f'<a href="https://github.com/{USER}/{USER}">how this page is built</a>'
     )
     out.append("</footer></div></body></html>")
