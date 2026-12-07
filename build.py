@@ -247,6 +247,25 @@ def render(fig: dict, rows: list[dict], stamp: str) -> str:
             )
         out.append("</tbody></table>")
 
+    issue_url = (
+        f"https://github.com/{USER}/{USER.lower()}.github.io/issues/new"
+        "?title=Team+monitoring+early+access"
+        "&body=Org+or+repo%3A%0AAlert+target+(Slack%2FDiscord%2Fwebhook%2Femail)%3A"
+        "%0AChecks+(npm-script-lens+%2F+runner-drift)%3A"
+    )
+    mailto_url = "mailto:cbosch101@gmail.com?subject=Team%20monitoring%20early%20access"
+    out.append("<h2>Team monitoring (early access)</h2>")
+    out.append(
+        "<p>Per-PR CI catches changes you commit, not changes shipped upstream "
+        "between commits. If you want org-wide Slack, Discord, or webhook alerts "
+        "($19/mo per org) when a locked npm dependency gains an install script or "
+        "<code>binding.gyp</code> channel (<code>npm-script-lens</code>), or when "
+        "GitHub rolls a <code>runner-images</code> update under your workflows "
+        "(<code>runner-drift</code>), "
+        f'<a href="{escape(issue_url)}">request early access on GitHub</a> or '
+        f'<a href="{escape(mailto_url)}">email cbosch101@gmail.com</a>.</p>'
+    )
+
     if up.get("merged"):
         named = ", ".join(
             escape(repo.split("/")[-1]) for repo, _ in (up.get("top") or [])[:8]
