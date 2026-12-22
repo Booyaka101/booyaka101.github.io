@@ -1,0 +1,138 @@
+{
+  "title": "Booyaka101",
+  "repo_slug": "booyaka101.github.io",
+  "category": "BREAKING-CHANGE WATCH",
+  "meta_right": "DAILY · PYTHON 3.12 · PAGES",
+  "tagline": "Landing page for daily breaking-change telemetry across Home Assistant, ESLint 10, and npm install scripts.",
+  "schematic": "radar",
+  "status": "ok",
+  "metrics": [
+    [
+      "HACS crawled",
+      "8,136 (6,423 clean)"
+    ],
+    [
+      "ESLint 10 matrix",
+      "46 / 54 clean"
+    ],
+    [
+      "npm install audit",
+      "3,839 (37 scripted)"
+    ],
+    [
+      "Published reach",
+      "18 pkgs · 7,587/wk"
+    ]
+  ],
+  "buttons": [
+    {
+      "label": "LIVE SITE",
+      "primary": true
+    },
+    {
+      "label": "DATA SOURCE"
+    },
+    {
+      "label": "SPONSOR"
+    }
+  ],
+  "pipeline": [
+    {
+      "title": "Profile Crawl",
+      "lines": [
+        "Booyaka101/Booyaka101",
+        "HACS, npm & ESLint"
+      ]
+    },
+    {
+      "title": "figures.json",
+      "lines": [
+        "Single shared JSON",
+        "committed every morning"
+      ]
+    },
+    {
+      "title": "build.py",
+      "lines": [
+        "Stdlib Python 3.12",
+        "1 JSON + repos API"
+      ],
+      "accent": true
+    },
+    {
+      "title": "Static Output",
+      "lines": [
+        "index.html + hero SVGs",
+        "robots.txt & sitemap"
+      ]
+    },
+    {
+      "title": "GitHub Pages",
+      "lines": [
+        "Cron 11:30 UTC daily",
+        "Auto-commits if changed"
+      ]
+    }
+  ],
+  "telemetry_chart": {
+    "subtitle": "SNAPSHOT 2026-12-22 / FIGURES.JSON",
+    "rows": [
+      {
+        "label": "HACS clean on 2027.1",
+        "pct": 0.79,
+        "value": "6,423 / 8,136 (79%)",
+        "tone": "forest"
+      },
+      {
+        "label": "ESLint 10.17.0 clean",
+        "pct": 0.85,
+        "value": "46 / 54 plugins (85%)",
+        "tone": "forest"
+      },
+      {
+        "label": "npm scripted HIGH risk",
+        "pct": 0.73,
+        "value": "27 / 37 scripted (73%)",
+        "tone": "accent"
+      },
+      {
+        "label": "npm no install script",
+        "pct": 0.99,
+        "value": "3,802 / 3,839 (99%)",
+        "tone": "neutral"
+      }
+    ]
+  },
+  "demo": {
+    "title": "booyaka101.github.io · bash",
+    "lines": [
+      {
+        "kind": "cmd",
+        "text": "python build.py"
+      },
+      {
+        "kind": "out",
+        "text": "fetching Booyaka101/Booyaka101/main/data/figures.json"
+      },
+      {
+        "kind": "dim",
+        "text": "fetching api.github.com/users/Booyaka101/repos and hero-{dark,light}.svg"
+      },
+      {
+        "kind": "ok",
+        "text": "built 18 package rows, 3 answers, stamp 2026-12-22"
+      },
+      {
+        "kind": "dim",
+        "text": "wrote index.html, assets/hero-dark.svg, assets/hero-light.svg, robots.txt, sitemap.xml"
+      },
+      {
+        "kind": "accent",
+        "text": "live at https://booyaka101.github.io/ (rebuilt daily at 11:30 UTC)"
+      }
+    ]
+  },
+  "telemetry": {
+    "github_release": true
+  }
+}
