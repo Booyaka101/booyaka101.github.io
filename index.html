@@ -4,6 +4,7 @@
 <title>Booyaka101: breaking-change watch for Home Assistant, ESLint and npm</title>
 <meta name="description" content="Which of your dependencies break in the next release, answered daily. HACS integrations against Home Assistant core, ESLint plugins actually executed against ESLint 10, and what runs at npm install time.">
 <link rel="canonical" href="https://booyaka101.github.io/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Crect x='0.75' y='0.75' width='14.5' height='14.5' rx='2' fill='%23ffffff' stroke='%23111113' stroke-width='1.25'/%3E%3Crect x='3' y='3' width='5.5' height='5.5' rx='0.75' fill='%23d94e2a'/%3E%3Cline x1='10.25' y1='3.5' x2='13' y2='3.5' stroke='%23111113' stroke-width='1.25'/%3E%3Cline x1='10.25' y1='6.5' x2='13' y2='6.5' stroke='%23111113' stroke-width='1.25'/%3E%3Cline x1='3' y1='11.5' x2='13' y2='11.5' stroke='%23111113' stroke-width='1.25'/%3E%3C/svg%3E">
 <meta name="google-site-verification" content="qVjvha3r2cO1Vwd_ZyE-ctq_6IDq6ePVEOO98VFVRn8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Booyaka101: breaking-change watch for Home Assistant, ESLint and npm">
@@ -11,75 +12,1294 @@
 <meta property="og:url" content="https://booyaka101.github.io/">
 <meta property="og:image" content="https://booyaka101.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--bg:#05060a;--fg:#d6dbe6;--dim:#8a93a6;--line:#1a1e28;--acc:#4fb3ff}
-@media (prefers-color-scheme:light){
-:root{--bg:#fff;--fg:#1f2328;--dim:#59636e;--line:#d1d9e0;--acc:#0969da}
+<script>(function(){try{var p=new URLSearchParams(window.location.search);if(p.get('embed')==='1'){document.documentElement.dataset.embed='1';}var t=window.localStorage.getItem('booyaka:theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>
+<style>:root {
+  color-scheme: light;
+  --bg: #f8f8f9;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-subtle: #f1f1f3;
+  --surface-hover: #e8e8ec;
+  --border: rgba(15, 15, 20, 0.08);
+  --border-strong: rgba(15, 15, 20, 0.16);
+  --ink: #111113;
+  --ink-2: #52525b;
+  --ink-3: #71717a;
+  --accent: #d94e2a;
+  --accent-hover: #c2411f;
+  --accent-soft: rgba(217, 78, 42, 0.10);
+  --accent-ink: #9f3216;
+  --on-accent: #ffffff;
+  --forest: #15803d;
+  --forest-soft: rgba(21, 128, 61, 0.10);
+  --forest-ink: #14532d;
+  --ochre: #b45309;
+  --ochre-soft: rgba(180, 83, 9, 0.11);
+  --ochre-ink: #78350f;
+  --crimson: #dc2626;
+  --crimson-soft: rgba(220, 38, 38, 0.10);
+  --crimson-ink: #991b1b;
+  --steel: #0369a1;
+  --steel-soft: rgba(3, 105, 161, 0.10);
+  --steel-ink: #0c4a6e;
+  --pause: #52525b;
+  --pause-soft: #f1f1f3;
+  --pause-ink: #27272a;
+  --scrim: rgba(15, 15, 20, 0.34);
+  --dot-grid: rgba(15, 15, 20, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 15, 20, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 15, 20, 0.10);
+  --radius-sm: 6px;
+  --radius: 10px;
+  --topbar-h: 46px;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  accent-color: var(--accent);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);
-font:16px/1.6 ui-monospace,'Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}
-.wrap{max-width:900px;margin:0 auto;padding:48px 20px 72px}
-a{color:var(--acc)}
-h1{font-size:22px;margin:0 0 6px;font-weight:600}
-h2{font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:var(--dim);
-font-weight:600;margin:56px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-h3{font-size:18px;margin:0 0 8px;font-weight:600}
-p{margin:0 0 12px}
-.lede{color:var(--dim);margin-bottom:28px}
-img.hero{width:100%;height:auto;display:block;border-radius:8px;margin:24px 0 8px}
-.stamp{color:var(--dim);font-size:12px}
-article{margin:0 0 30px;padding-left:16px;border-left:2px solid var(--line)}
-article p{color:var(--dim)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--dim);font-weight:600;font-size:12px;
-letter-spacing:1.4px;text-transform:uppercase;padding:0 10px 10px 0;
-border-bottom:1px solid var(--line)}
-td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td.n{text-align:right;white-space:nowrap;color:var(--acc)}
-td.i{white-space:nowrap}
-td.i code{color:var(--dim);font-size:13px}
-td .what{display:block;color:var(--dim);font-size:13px;margin-top:3px}
-footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
-color:var(--dim);font-size:13px}
-</style></head><body><div class=wrap>
-<header>
-<h1>Christo · Booyaka101</h1>
-<p class="lede">Hong Kong. I build guardrails for dependency and toolchain risk. Everything below is crawled on a schedule, so the answer is already here rather than something you have to go and measure.</p>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img class="hero" src="assets/hero-dark.svg" alt="Live project figures over a flow field seeded by today's date"></picture>
-<p class="stamp">Rebuilt 2027-01-01.</p>
-</header><main>
-<h2>Answers</h2>
-<article id="home-assistant"><h3>Which of my Home Assistant integrations are about to break?</h3><p>Of 9,020 HACS integrations crawled today against core 2027.2, 1,876 use an API that is going away and 7,141 are clean. The next 11 break in Home Assistant 2027.1.</p><p><a href="https://booyaka101.github.io/hass-breakage-radar/">Search your integrations</a> · <a href="https://github.com/Booyaka101/hass-breakage-radar">source</a></p></article>
-<article id="eslint-10"><h3>Can I upgrade to ESLint 10 yet?</h3><p>46 of 54 plugins run clean on ESLint 10.17.0, measured by actually executing them rather than reading a peer range. 6 worked on 9.39.5 and no longer do.</p><p><a href="https://booyaka101.github.io/eslint10-matrix/">Check your plugins</a> · <a href="https://github.com/Booyaka101/eslint10-matrix">source</a></p></article>
-<article id="npm-install"><h3>What actually runs when I npm install?</h3><p>Of 3,879 packages audited from a download-ranked sample today, 37 run an install script and 26 of those score HIGH risk.</p><p><a href="https://booyaka101.github.io/npm-install-census/">Browse the approval queue</a> · <a href="https://github.com/Booyaka101/npm-install-census">source</a></p></article>
-<h2>What I ship</h2>
-<p class="lede">18 published packages. 6,873 installs a week between them. Download counts include CI and mirrors, so read them as reach rather than as people.</p>
-<table><thead><tr><th>Package</th><th>Install</th><th style='text-align:right'>Weekly</th></tr></thead><tbody>
-<tr><td><a href="https://github.com/Booyaka101/npm-script-lens">npm-script-lens</a><span class="what">See what an install script actually does before you approve it: behavioral analysis, binding.gyp inspection and resolved provenance identity for npm 12 allowScripts, pnpm allowBuilds, yarn and bun</span></td><td class="i"><code>npm i npm-script-lens</code></td><td class="n">1,406</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/mcp-vet">mcp-vet</a><span class="what">Scan MCP server source for patterns that break under the 2026-07-28 Model Context Protocol spec.</span></td><td class="i"><code>npm i @booyaka/mcp-vet</code></td><td class="n">920</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/gemcatch">gemcatch</a><span class="what">Fire-and-forget CLI for Gemini&#x27;s Interactions API background execution. Submit long-running research prompts, close your laptop, collect results later.</span></td><td class="i"><code>npm i gemcatch</code></td><td class="n">583</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/studio-os">studio-os</a><span class="what">Self-hosted studio management for yoga/pilates/gyms - booking, class packs, memberships, waivers. Payments on YOUR OWN Stripe account: no processing markup, no per-booking fees, no contracts. The Mindbody escape hatch.</span></td><td class="i"><code>npm i studio-os</code></td><td class="n">544</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/eslint10-matrix">eslint10-matrix</a><span class="what">Can you upgrade to ESLint 10 yet? A nightly matrix of ESLint plugins actually executed against real ESLint 9 and 10 installs, plus a CLI that answers it for your repo.</span></td><td class="i"><code>npm i eslint10-matrix</code></td><td class="n">467</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/runner-drift">runner-drift</a><span class="what">Detect, attribute and report GitHub Actions runner-image tool drift. Locks the tool versions your CI actually uses and names the runner-images commit that changed them.</span></td><td class="i"><code>npm i runner-drift</code></td><td class="n">413</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/wow-secret-lint">wow-secret-lint</a><span class="what">Find WoW retail addon Secret Value violations in Lua before they ship. CLI plus GitHub Action.</span></td><td class="i"><code>npm i wow-secret-lint</code></td><td class="n">384</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/mcp-app-debug">mcp-app-debug</a><span class="what">Local debug host for MCP Apps. Renders your server&#x27;s app in a real browser with full postMessage protocol visibility and 5 automated diagnostics.</span></td><td class="i"><code>npm i mcp-app-debug</code></td><td class="n">334</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/grok-loop-kit">grok-loop-kit</a><span class="what">Automatic Grok 4.5 context compaction for xAI Responses API agent loops. Node, Python, and a LangChain/LangGraph adapter.</span></td><td class="i"><code>npm i grok-loop-kit</code></td><td class="n">333</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/grokscope">grokscope</a><span class="what">Real-time developer community intelligence from X, powered by Grok 4.5&#x27;s native x_search - cited, clickable, in your terminal.</span></td><td class="i"><code>npm i grokscope</code></td><td class="n">323</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/cse-bridge">cse-bridge</a><span class="what">Self-hosted drop-in for Google&#x27;s Custom Search JSON API (shutting down 2027-01-01), backed by your own SearXNG. Change one base URL, keep your code.</span></td><td class="i"><code>npm i cse-bridge</code></td><td class="n">322</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/actions-attic">actions-attic</a><span class="what">Keep a permanent archive of GitHub Actions runs, checks, statuses, and jobs beyond GitHub&#x27;s retention window, with npm/PyPI provenance and DSSE attestations.</span></td><td class="i"><code>npm i actions-attic</code></td><td class="n">242</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/pmpt-eject">pmpt-eject</a><span class="what">Rescue your OpenAI reusable prompt objects before v1/prompts shuts down on 2026-11-30, then keep hot-fixing prompts with no redeploy. Zero dependencies.</span></td><td class="i"><code>npm i pmpt-eject</code></td><td class="n">211</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/ts7-compat-guard">ts7-compat-guard</a><span class="what">TypeScript 7.0 / tsgo readiness scanner. Compiler-API deps and removed tsconfig options with line numbers, plus advisories. Config-only, so no false positives. CLI, GitHub Action, SARIF.</span></td><td class="i"><code>npm i ts7-compat-guard</code></td><td class="n">139</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/pnpm11-ci-guard">pnpm11-ci-guard</a><span class="what">Detect and fix pnpm v11 silent-failure patterns in Dockerfiles and GitHub Actions workflows, the half of the migration pnpm&#x27;s own codemod does not reach.</span></td><td class="i"><code>npm i pnpm11-ci-guard</code></td><td class="n">84</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/cargo-witness">cargo-witness</a><span class="what">Detect Rust supply-chain attacks by diffing published crate artifacts against their git source (attested/exact-commit). CLI + daemon + GitHub Action.</span></td><td class="i"><code>npm i cargo-witness</code></td><td class="n">72</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/agent-plugins-conformance-kit">agent-plugins-conformance-kit</a><span class="what">Conformance test suite for Agent Plugins 1.0.0 client loaders: 133 real plugin fixtures, a runner, and an adapter contract.</span></td><td class="i"><code>npm i agent-plugins-conformance-kit</code></td><td class="n">54</td></tr>
-<tr><td><a href="https://github.com/Booyaka101/pal-schema-collect">pal-schema-collect</a><span class="what">palsc validates PalSchema Schema Generator output and submits it to palschema-hub as an automated GitHub PR.</span></td><td class="i"><code>npm i pal-schema-collect</code></td><td class="n">42</td></tr>
-</tbody></table>
-<h2 id="team-monitoring">Team monitoring (early access)</h2>
-<p>Per-PR CI catches changes you commit, not changes shipped upstream between commits. Get Slack, Discord, or webhook alerts ($19/mo per org) when a locked npm dependency gains an install script or <code>binding.gyp</code> channel (<code>npm-script-lens</code>), or when GitHub updates <code>runner-images</code> under your workflows (<code>runner-drift</code>).</p>
-<p><a href="https://github.com/Booyaka101/booyaka101.github.io/issues/new?title=Team+monitoring+early+access&amp;body=Org+or+repo%3A%0AAlert+target+%28Slack+%2F+Discord+%2F+webhook+%2F+email%29%3A%0AChecks+%28npm-script-lens+%2F+runner-drift%29%3A">Request early access on GitHub</a> · <a href="mailto:cbosch101@gmail.com?subject=Team%20monitoring%20early%20access&amp;body=Org%20or%20repo%3A%0AAlert%20target%20%28Slack%20%2F%20Discord%20%2F%20webhook%20%2F%20email%29%3A%0AChecks%20%28npm-script-lens%20%2F%20runner-drift%29%3A">email cbosch101@gmail.com</a></p>
-<h2>Upstream</h2>
-<p>When I depend on something and hit a real bug, I send the fix back. <strong>1 merged pull requests across 1 projects</strong>, including nvim-lspconfig. 2 more open. <a href="https://github.com/issues?q=author%3ABooyaka101+is%3Apr">Every PR I've opened</a>.</p>
-</main><footer>
-<a href="https://github.com/Booyaka101">GitHub</a> · <a href="https://www.npmjs.com/~booyaka">npm</a> · <a href="https://github.com/sponsors/Booyaka101">Sponsor</a> · <a href="https://github.com/Booyaka101/Booyaka101">how this page is built</a>
-</footer></div></body></html>
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0c0c0d;
+    --surface: #131315;
+    --surface-2: #1a1a1d;
+    --surface-subtle: #1f1f23;
+    --surface-hover: #27272c;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --ink: #f4f4f6;
+    --ink-2: #a1a1aa;
+    --ink-3: #7c7c86;
+    --accent: #f06a43;
+    --accent-hover: #f5805d;
+    --accent-soft: rgba(240, 106, 67, 0.14);
+    --accent-ink: #ffb39b;
+    --on-accent: #0c0c0d;
+    --forest: #34d399;
+    --forest-soft: rgba(52, 211, 153, 0.13);
+    --forest-ink: #a7f3d0;
+    --ochre: #fbbf24;
+    --ochre-soft: rgba(251, 191, 36, 0.14);
+    --ochre-ink: #fde68a;
+    --crimson: #f87171;
+    --crimson-soft: rgba(248, 113, 113, 0.14);
+    --crimson-ink: #fecaca;
+    --steel: #60a5fa;
+    --steel-soft: rgba(96, 165, 250, 0.14);
+    --steel-ink: #bfdbfe;
+    --pause: #a1a1aa;
+    --pause-soft: #1f1f23;
+    --pause-ink: #d4d4d8;
+    --scrim: rgba(0, 0, 0, 0.56);
+    --dot-grid: rgba(255, 255, 255, 0.06);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.50);
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0c0d;
+  --surface: #131315;
+  --surface-2: #1a1a1d;
+  --surface-subtle: #1f1f23;
+  --surface-hover: #27272c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --ink: #f4f4f6;
+  --ink-2: #a1a1aa;
+  --ink-3: #7c7c86;
+  --accent: #f06a43;
+  --accent-hover: #f5805d;
+  --accent-soft: rgba(240, 106, 67, 0.14);
+  --accent-ink: #ffb39b;
+  --on-accent: #0c0c0d;
+  --forest: #34d399;
+  --forest-soft: rgba(52, 211, 153, 0.13);
+  --forest-ink: #a7f3d0;
+  --ochre: #fbbf24;
+  --ochre-soft: rgba(251, 191, 36, 0.14);
+  --ochre-ink: #fde68a;
+  --crimson: #f87171;
+  --crimson-soft: rgba(248, 113, 113, 0.14);
+  --crimson-ink: #fecaca;
+  --steel: #60a5fa;
+  --steel-soft: rgba(96, 165, 250, 0.14);
+  --steel-ink: #bfdbfe;
+  --pause: #a1a1aa;
+  --pause-soft: #1f1f23;
+  --pause-ink: #d4d4d8;
+  --scrim: rgba(0, 0, 0, 0.56);
+  --dot-grid: rgba(255, 255, 255, 0.06);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.50);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font: 13.5px/1.5 var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hidden { display: none !important; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink);
+}
+
+/* Sticky 46px Top Instrument Bar */
+.radar-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+}
+.topbar {
+  height: var(--topbar-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-link:hover { color: var(--ink); text-decoration: none; }
+.brand-mark { display: block; width: 16px; height: 16px; color: var(--ink); flex-shrink: 0; }
+.brand-name {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-sep { color: var(--border-strong); font-family: var(--font-mono); font-size: 11px; }
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.topbar-tabs {
+  display: flex;
+  align-items: stretch;
+  height: var(--topbar-h);
+  gap: 2px;
+}
+.mode-tab {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0 14px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.mode-tab:hover { color: var(--ink); background: var(--surface-subtle); }
+.mode-tab.active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.telemetry-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.telemetry-btn:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.telem-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  height: 100%;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.telem-seg + .telem-seg { border-left: 1px solid var(--border); }
+.telem-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--forest); flex-shrink: 0; }
+.telem-ok { color: var(--forest-ink); }
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--border-strong); background: var(--surface-subtle); }
+
+/* Hairline Metric Ledger */
+.metric-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.metric-ledger {
+  width: 100%;
+  max-width: 1080px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.metric-seg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  padding-right: 16px;
+}
+.metric-seg + .metric-seg {
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+.metric-k {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.metric-v { font-weight: 700; color: var(--ink); }
+.metric-ok { color: var(--forest); }
+.metric-ochre { color: var(--ochre); }
+.metric-warn { color: var(--crimson); }
+.metric-info { color: var(--steel); }
+.metric-accent { color: var(--accent); }
+
+/* Main Workspace */
+.radar-main {
+  max-width: 1116px;
+  margin: 0 auto;
+  padding: 20px 18px 36px;
+}
+.index-section { margin-bottom: 28px; }
+.index-section:last-of-type { margin-bottom: 0; }
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sec-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sec-hint {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+/* Hero Band */
+.hero-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.hero-copy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.hero-title .sep { color: var(--ink-3); font-weight: 400; margin: 0 6px; }
+.hero-lede {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.hero-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.hero-frame {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.hero-img { display: block; width: 100%; height: auto; }
+.hero-img-light { display: block; }
+.hero-img-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-img-light { display: none; }
+  :root:not([data-theme="light"]) .hero-img-dark { display: block; }
+}
+html[data-theme="dark"] .hero-img-light { display: none; }
+html[data-theme="dark"] .hero-img-dark { display: block; }
+html[data-theme="light"] .hero-img-light { display: block; }
+html[data-theme="light"] .hero-img-dark { display: none; }
+
+/* Panels & Semantic Rows */
+.ledger-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.semantic-row {
+  border-left: 3px solid var(--border-strong);
+  transition: background 0.12s ease, border-left-color 0.12s ease;
+}
+.semantic-row[data-severity="err"] { border-left-color: var(--crimson); }
+.semantic-row[data-severity="warn"] { border-left-color: var(--ochre); }
+.semantic-row[data-severity="ok"] { border-left-color: var(--forest); }
+.semantic-row[data-severity="info"] { border-left-color: var(--steel); }
+.semantic-row[data-severity="accent"] { border-left-color: var(--accent); }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.status-ok { background: var(--forest-soft); color: var(--forest-ink); }
+.status-warn { background: var(--ochre-soft); color: var(--ochre-ink); }
+.status-err { background: var(--crimson-soft); color: var(--crimson-ink); }
+.status-info { background: var(--steel-soft); color: var(--steel-ink); }
+.status-accent { background: var(--accent-soft); color: var(--accent-ink); }
+.pill-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* Answer Rows */
+.answer-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.answer-row:last-child { border-bottom: 0; }
+.answer-row:hover { background: var(--surface-subtle); }
+.row-id-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 2px;
+}
+.row-slug {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  word-break: break-word;
+}
+.row-title {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.row-detail {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+.row-meta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 170px;
+}
+
+/* Buttons */
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.bar-btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--ink-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+.bar-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.bar-btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+.bar-btn:disabled {
+  background: var(--surface-subtle);
+  color: var(--ink-3);
+  border-color: var(--border);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Toolbar & Filter Controls */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.seg-bar {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 2px;
+  gap: 2px;
+}
+.seg-opt {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+.seg-opt:hover { color: var(--ink); }
+.seg-opt.active {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+.search-wrap {
+  position: relative;
+  margin-left: auto;
+  flex: 0 1 280px;
+  min-width: 190px;
+  display: flex;
+  align-items: center;
+}
+.search-ico {
+  position: absolute;
+  left: 9px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 5px 28px 5px 28px;
+  font-size: 12.5px;
+}
+.search-input::placeholder { color: var(--ink-3); }
+.search-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.search-kbd {
+  position: absolute;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* Package Index Rows */
+.pkg-head, .pkg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 108px;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 14px;
+}
+.pkg-head {
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.pkg-head-num { text-align: right; }
+.pkg-row {
+  border-bottom: 1px solid var(--border);
+  border-left-color: transparent;
+}
+.pkg-row:last-child { border-bottom: 0; }
+.pkg-row:hover,
+.pkg-row:focus-within {
+  background: var(--surface-subtle);
+  border-left-color: var(--accent);
+}
+.pkg-main { min-width: 0; }
+.pkg-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.pkg-name {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.pkg-name:hover { color: var(--accent); text-decoration: none; }
+.pkg-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 5px;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.pkg-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.pkg-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.install-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px 4px 3px 8px;
+  max-width: 100%;
+}
+.install-chip code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.copy-btn:hover {
+  color: var(--ink);
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+.copy-btn.copied {
+  color: var(--forest);
+  background: var(--forest-soft);
+  border-color: transparent;
+}
+.pkg-weekly {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.weekly-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.weekly-track {
+  width: 72px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+.weekly-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.empty-state {
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Info Callout / Single Ledger Rows */
+.callout-panel {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+  padding: 15px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.callout-body { max-width: 70ch; }
+.callout-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.callout-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.callout-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.callout-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.note-row {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.note-row p { margin: 0; font-size: 13px; color: var(--ink-2); max-width: 72ch; }
+.note-row strong { color: var(--ink); }
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+/* Footer */
+.radar-footer {
+  width: calc(100% - 36px);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 0 36px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.footer-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.footer-links a { color: var(--ink-2); }
+.footer-links a:hover { color: var(--accent); }
+.footer-sep { color: var(--border-strong); }
+
+/* Slide-Over Snapshot Drawer & Shortcuts Popover */
+.drawer-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  z-index: 60;
+}
+.slide-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(400px, 100vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.slide-drawer.open { transform: translateX(0); }
+.drawer-head {
+  height: var(--topbar-h);
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.drawer-head h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.drawer-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.drawer-stat { padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.drawer-stat + .drawer-stat { border-left: 1px solid var(--border); }
+.drawer-stat-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.drawer-stat-v {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.drawer-body { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.code-pre {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--ink-2);
+}
+.shortcuts-popover {
+  position: fixed;
+  right: 16px;
+  top: 54px;
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 12px 14px;
+  z-index: 55;
+}
+.shortcuts-popover h2 {
+  margin: 0 0 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.shortcut-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+/* Embed Mode (?embed=1) */
+html[data-embed="1"] [data-hide-embed] { display: none !important; }
+
+/* Responsive */
+@media (max-width: 780px) {
+  .topbar { grid-template-columns: 1fr auto; height: auto; padding: 8px 12px 0; }
+  .topbar-tabs {
+    grid-column: 1 / -1;
+    order: 3;
+    height: 38px;
+    margin-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .mode-tab { padding: 0 11px; }
+  .answer-row { grid-template-columns: 1fr; }
+  .row-actions { flex-direction: row; min-width: 0; }
+  .pkg-head { display: none; }
+  .pkg-row { grid-template-columns: 1fr; gap: 8px; }
+  .pkg-weekly { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; }
+  .search-wrap { margin-left: 0; flex: 1 1 100%; }
+  .telem-label { display: none; }
+}</style></head><body>
+<div class="radar-header">
+<header class="topbar">
+<div class="topbar-left" data-hide-embed><a class="brand-link" href="https://booyaka101.github.io/"><svg class="brand-mark" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="2" stroke="currentColor" stroke-width="1.25"/><rect x="3" y="3" width="5.5" height="5.5" rx="0.75" fill="var(--accent)"/><line x1="10.25" y1="3.5" x2="13" y2="3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/><line x1="10.25" y1="6.5" x2="13" y2="6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/><line x1="3" y1="11.5" x2="13" y2="11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"/></svg><span class="brand-name">booyaka101</span><span class="brand-sep" aria-hidden="true">/</span><span class="brand-sub">INDEX</span></a></div>
+<nav class="topbar-tabs" role="tablist" aria-label="Index views"><button type="button" class="mode-tab active" role="tab" aria-selected="true" data-tab="all">Overview</button><button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="answers">Answers</button><button type="button" class="mode-tab" role="tab" aria-selected="false" data-tab="packages">Packages</button></nav>
+<div class="topbar-right">
+<button type="button" class="telemetry-btn" id="open-summary" title="Snapshot metadata"><span class="telem-seg telem-ok"><span class="telem-dot"></span><span class="telem-label">REBUILT</span></span><span class="telem-seg">2027-01-02</span></button>
+<button type="button" class="icon-btn" id="shortcuts-toggle" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+<button type="button" class="icon-btn" id="theme-toggle" data-hide-embed aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg id="icon-sun" class="hidden" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35"/><path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.6 3.6l1.05 1.05M11.35 11.35l1.05 1.05M12.4 3.6l-1.05 1.05M4.65 11.35L3.6 12.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><svg id="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.75 9.9A5.25 5.25 0 0 1 6.1 3.25a5.5 5.5 0 1 0 6.65 6.65z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg></button>
+</div></header>
+<div class="metric-bar" aria-label="Site telemetry"><div class="metric-ledger"><span class="metric-seg"><span class="metric-k">RADARS</span><span class="metric-v">3</span></span><span class="metric-seg"><span class="metric-k">HACS</span><span class="metric-v">9,020</span></span><span class="metric-seg"><span class="metric-k">AFFECTED</span><span class="metric-v metric-ochre">1,876</span></span><span class="metric-seg"><span class="metric-k">PACKAGES</span><span class="metric-v">18</span></span><span class="metric-seg"><span class="metric-k">WEEKLY</span><span class="metric-v metric-accent">6,873</span></span><span class="metric-seg"><span class="metric-k">UPSTREAM</span><span class="metric-v metric-ok">1</span></span><span class="metric-seg"><span class="metric-k">UPDATED</span><span class="metric-v">2027-01-02</span></span></div></div>
+</div>
+<main class="radar-main">
+<section class="hero-band" data-section="overview">
+<div class="hero-copy">
+<div>
+<h1 class="hero-title">Christo Bosch<span class="sep">/</span>Booyaka101</h1>
+<p class="hero-lede">Hong Kong. I build guardrails for dependency and toolchain risk. Everything below is crawled on a schedule, so the answer is already here rather than something you have to go and measure.</p>
+</div>
+<div class="hero-links" data-hide-embed><a class="bar-btn" href="https://github.com/Booyaka101">GitHub</a><a class="bar-btn" href="https://www.npmjs.com/~booyaka">npm</a><a class="bar-btn" href="https://github.com/sponsors/Booyaka101">Sponsor</a></div>
+</div>
+<div class="hero-frame"><img class="hero-img hero-img-light" src="assets/hero-light.svg" alt="Live project figures over a flow field seeded by today's date"><img class="hero-img hero-img-dark" src="assets/hero-dark.svg" alt="Live project figures over a flow field seeded by today's date"></div>
+</section>
+<section class="index-section" data-section="answers" id="answers"><div class="sec-head"><h2 class="sec-title">01 / DAILY ANSWERS</h2><span class="sec-hint">3 live crawlers</span></div><div class="ledger-panel">
+<article class="answer-row semantic-row" id="home-assistant" data-severity="warn"><div class="row-id-col"><span class="status-pill status-warn"><span class="pill-dot"></span>Radar</span><span class="row-slug">hass-breakage-radar</span></div><div><h3 class="row-title">Which of my Home Assistant integrations are about to break?</h3><p class="row-detail">Of 9,020 HACS integrations crawled today against core 2027.2, 1,876 use an API that is going away and 7,141 are clean. The next 11 break in Home Assistant 2027.1.</p><div class="row-meta"><span>9,020 scanned</span><span>core 2027.2</span><span>1,876 affected</span><span>7,141 clean</span><span>next: 11 in 2027.1</span></div></div><div class="row-actions"><a class="bar-btn bar-btn-primary" href="https://booyaka101.github.io/hass-breakage-radar/">Search your integrations</a><a class="bar-btn" href="https://github.com/Booyaka101/hass-breakage-radar">Source</a></div></article>
+<article class="answer-row semantic-row" id="eslint-10" data-severity="info"><div class="row-id-col"><span class="status-pill status-info"><span class="pill-dot"></span>Matrix</span><span class="row-slug">eslint10-matrix</span></div><div><h3 class="row-title">Can I upgrade to ESLint 10 yet?</h3><p class="row-detail">46 of 54 plugins run clean on ESLint 10.17.0, measured by actually executing them rather than reading a peer range. 6 worked on 9.39.5 and no longer do.</p><div class="row-meta"><span>46/54 clean</span><span>v10.17.0</span><span>6 regressed from 9.39.5</span></div></div><div class="row-actions"><a class="bar-btn bar-btn-primary" href="https://booyaka101.github.io/eslint10-matrix/">Check your plugins</a><a class="bar-btn" href="https://github.com/Booyaka101/eslint10-matrix">Source</a></div></article>
+<article class="answer-row semantic-row" id="npm-install" data-severity="err"><div class="row-id-col"><span class="status-pill status-err"><span class="pill-dot"></span>Census</span><span class="row-slug">npm-install-census</span></div><div><h3 class="row-title">What actually runs when I npm install?</h3><p class="row-detail">Of 3,879 packages audited from a download-ranked sample today, 37 run an install script and 26 of those score HIGH risk.</p><div class="row-meta"><span>3,879 audited</span><span>37 scripted</span><span>26 high risk</span></div></div><div class="row-actions"><a class="bar-btn bar-btn-primary" href="https://booyaka101.github.io/npm-install-census/">Browse the approval queue</a><a class="bar-btn" href="https://github.com/Booyaka101/npm-install-census">Source</a></div></article>
+</div></section>
+<section class="index-section" data-section="packages" id="packages"><div class="sec-head"><h2 class="sec-title">02 / PUBLISHED PACKAGES</h2><span class="sec-hint" id="match-count">18 of 18 visible</span></div>
+<div class="toolbar">
+<div class="seg-bar" role="group" aria-label="Sort packages">
+<button type="button" class="seg-opt active" data-sort="weekly" aria-pressed="true">Weekly</button>
+<button type="button" class="seg-opt" data-sort="name" aria-pressed="false">A-Z</button>
+<button type="button" class="seg-opt" data-sort="updated" aria-pressed="false">Recent</button>
+</div>
+<div class="search-wrap"><svg class="search-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.35"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><input type="search" id="search-input" class="search-input" aria-label="Filter packages" placeholder="Filter packages, commands, or stack"><span class="search-kbd" aria-hidden="true">/</span></div>
+</div>
+<div class="ledger-panel">
+<div class="pkg-head"><span>Package</span><span>Install</span><span class="pkg-head-num">Weekly</span></div>
+<div id="pkg-list">
+<div class="pkg-row semantic-row" data-eco="npm" data-name="npm-script-lens" data-weekly="1406" data-updated="2027-01-02" data-search="npm-script-lens see what an install script actually does before you approve it: behavioral analysis, binding.gyp inspection and resolved provenance identity for npm 12 allowscripts, pnpm allowbuilds, yarn and bun npm i npm-script-lens typescript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/npm-script-lens">npm-script-lens</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">See what an install script actually does before you approve it: behavioral analysis, binding.gyp inspection and resolved provenance identity for npm 12 allowScripts, pnpm allowBuilds, yarn and bun</span></div><div class="install-chip"><code>npm i npm-script-lens</code><button type="button" class="copy-btn" data-copy="npm i npm-script-lens" aria-label="Copy npm i npm-script-lens" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">1,406</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:100%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="mcp-vet" data-weekly="920" data-updated="2027-01-02" data-search="mcp-vet scan mcp server source for patterns that break under the 2026-07-28 model context protocol spec. npm i @booyaka/mcp-vet typescript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/mcp-vet">mcp-vet</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">Scan MCP server source for patterns that break under the 2026-07-28 Model Context Protocol spec.</span></div><div class="install-chip"><code>npm i @booyaka/mcp-vet</code><button type="button" class="copy-btn" data-copy="npm i @booyaka/mcp-vet" aria-label="Copy npm i @booyaka/mcp-vet" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">920</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:65%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="gemcatch" data-weekly="583" data-updated="2027-01-02" data-search="gemcatch fire-and-forget cli for gemini&#x27;s interactions api background execution. submit long-running research prompts, close your laptop, collect results later. npm i gemcatch javascript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/gemcatch">gemcatch</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">Fire-and-forget CLI for Gemini&#x27;s Interactions API background execution. Submit long-running research prompts, close your laptop, collect results later.</span></div><div class="install-chip"><code>npm i gemcatch</code><button type="button" class="copy-btn" data-copy="npm i gemcatch" aria-label="Copy npm i gemcatch" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">583</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:41%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="studio-os" data-weekly="544" data-updated="2027-01-02" data-search="studio-os self-hosted studio management for yoga/pilates/gyms - booking, class packs, memberships, waivers. payments on your own stripe account: no processing markup, no per-booking fees, no contracts. the mindbody escape hatch. npm i studio-os javascript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/studio-os">studio-os</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">Self-hosted studio management for yoga/pilates/gyms - booking, class packs, memberships, waivers. Payments on YOUR OWN Stripe account: no processing markup, no per-booking fees, no contracts. The Mindbody escape hatch.</span></div><div class="install-chip"><code>npm i studio-os</code><button type="button" class="copy-btn" data-copy="npm i studio-os" aria-label="Copy npm i studio-os" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">544</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:39%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="eslint10-matrix" data-weekly="467" data-updated="2027-01-01" data-search="eslint10-matrix can you upgrade to eslint 10 yet? a nightly matrix of eslint plugins actually executed against real eslint 9 and 10 installs, plus a cli that answers it for your repo. npm i eslint10-matrix typescript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/eslint10-matrix">eslint10-matrix</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">Can you upgrade to ESLint 10 yet? A nightly matrix of ESLint plugins actually executed against real ESLint 9 and 10 installs, plus a CLI that answers it for your repo.</span></div><div class="install-chip"><code>npm i eslint10-matrix</code><button type="button" class="copy-btn" data-copy="npm i eslint10-matrix" aria-label="Copy npm i eslint10-matrix" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">467</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:33%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="runner-drift" data-weekly="413" data-updated="2026-12-28" data-search="runner-drift detect, attribute and report github actions runner-image tool drift. locks the tool versions your ci actually uses and names the runner-images commit that changed them. npm i runner-drift javascript npm 2026-12-28"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/runner-drift">runner-drift</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2026-12-28</span></div><span class="pkg-desc">Detect, attribute and report GitHub Actions runner-image tool drift. Locks the tool versions your CI actually uses and names the runner-images commit that changed them.</span></div><div class="install-chip"><code>npm i runner-drift</code><button type="button" class="copy-btn" data-copy="npm i runner-drift" aria-label="Copy npm i runner-drift" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">413</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:29%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="wow-secret-lint" data-weekly="384" data-updated="2027-01-01" data-search="wow-secret-lint find wow retail addon secret value violations in lua before they ship. cli plus github action. npm i wow-secret-lint typescript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/wow-secret-lint">wow-secret-lint</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">Find WoW retail addon Secret Value violations in Lua before they ship. CLI plus GitHub Action.</span></div><div class="install-chip"><code>npm i wow-secret-lint</code><button type="button" class="copy-btn" data-copy="npm i wow-secret-lint" aria-label="Copy npm i wow-secret-lint" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">384</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:27%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="mcp-app-debug" data-weekly="334" data-updated="2027-01-01" data-search="mcp-app-debug local debug host for mcp apps. renders your server&#x27;s app in a real browser with full postmessage protocol visibility and 5 automated diagnostics. npm i mcp-app-debug typescript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/mcp-app-debug">mcp-app-debug</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">Local debug host for MCP Apps. Renders your server&#x27;s app in a real browser with full postMessage protocol visibility and 5 automated diagnostics.</span></div><div class="install-chip"><code>npm i mcp-app-debug</code><button type="button" class="copy-btn" data-copy="npm i mcp-app-debug" aria-label="Copy npm i mcp-app-debug" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">334</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:24%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="grok-loop-kit" data-weekly="333" data-updated="2027-01-01" data-search="grok-loop-kit automatic grok 4.5 context compaction for xai responses api agent loops. node, python, and a langchain/langgraph adapter. npm i grok-loop-kit python npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/grok-loop-kit">grok-loop-kit</a><span class="pkg-tag">Python</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">Automatic Grok 4.5 context compaction for xAI Responses API agent loops. Node, Python, and a LangChain/LangGraph adapter.</span></div><div class="install-chip"><code>npm i grok-loop-kit</code><button type="button" class="copy-btn" data-copy="npm i grok-loop-kit" aria-label="Copy npm i grok-loop-kit" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">333</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:24%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="grokscope" data-weekly="323" data-updated="2027-01-02" data-search="grokscope real-time developer community intelligence from x, powered by grok 4.5&#x27;s native x_search - cited, clickable, in your terminal. npm i grokscope javascript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/grokscope">grokscope</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">Real-time developer community intelligence from X, powered by Grok 4.5&#x27;s native x_search - cited, clickable, in your terminal.</span></div><div class="install-chip"><code>npm i grokscope</code><button type="button" class="copy-btn" data-copy="npm i grokscope" aria-label="Copy npm i grokscope" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">323</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:23%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="cse-bridge" data-weekly="322" data-updated="2026-12-27" data-search="cse-bridge self-hosted drop-in for google&#x27;s custom search json api (shutting down 2027-01-01), backed by your own searxng. change one base url, keep your code. npm i cse-bridge typescript npm 2026-12-27"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/cse-bridge">cse-bridge</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2026-12-27</span></div><span class="pkg-desc">Self-hosted drop-in for Google&#x27;s Custom Search JSON API (shutting down 2027-01-01), backed by your own SearXNG. Change one base URL, keep your code.</span></div><div class="install-chip"><code>npm i cse-bridge</code><button type="button" class="copy-btn" data-copy="npm i cse-bridge" aria-label="Copy npm i cse-bridge" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">322</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:23%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="actions-attic" data-weekly="242" data-updated="2026-12-30" data-search="actions-attic keep a permanent archive of github actions runs, checks, statuses, and jobs beyond github&#x27;s retention window, with npm/pypi provenance and dsse attestations. npm i actions-attic javascript npm 2026-12-30"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/actions-attic">actions-attic</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2026-12-30</span></div><span class="pkg-desc">Keep a permanent archive of GitHub Actions runs, checks, statuses, and jobs beyond GitHub&#x27;s retention window, with npm/PyPI provenance and DSSE attestations.</span></div><div class="install-chip"><code>npm i actions-attic</code><button type="button" class="copy-btn" data-copy="npm i actions-attic" aria-label="Copy npm i actions-attic" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">242</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:17%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="pmpt-eject" data-weekly="211" data-updated="2027-01-01" data-search="pmpt-eject rescue your openai reusable prompt objects before v1/prompts shuts down on 2026-11-30, then keep hot-fixing prompts with no redeploy. zero dependencies. npm i pmpt-eject javascript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/pmpt-eject">pmpt-eject</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">Rescue your OpenAI reusable prompt objects before v1/prompts shuts down on 2026-11-30, then keep hot-fixing prompts with no redeploy. Zero dependencies.</span></div><div class="install-chip"><code>npm i pmpt-eject</code><button type="button" class="copy-btn" data-copy="npm i pmpt-eject" aria-label="Copy npm i pmpt-eject" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">211</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:15%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="ts7-compat-guard" data-weekly="139" data-updated="2027-01-01" data-search="ts7-compat-guard typescript 7.0 / tsgo readiness scanner. compiler-api deps and removed tsconfig options with line numbers, plus advisories. config-only, so no false positives. cli, github action, sarif. npm i ts7-compat-guard javascript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/ts7-compat-guard">ts7-compat-guard</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">TypeScript 7.0 / tsgo readiness scanner. Compiler-API deps and removed tsconfig options with line numbers, plus advisories. Config-only, so no false positives. CLI, GitHub Action, SARIF.</span></div><div class="install-chip"><code>npm i ts7-compat-guard</code><button type="button" class="copy-btn" data-copy="npm i ts7-compat-guard" aria-label="Copy npm i ts7-compat-guard" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">139</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:10%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="pnpm11-ci-guard" data-weekly="84" data-updated="2027-01-01" data-search="pnpm11-ci-guard detect and fix pnpm v11 silent-failure patterns in dockerfiles and github actions workflows, the half of the migration pnpm&#x27;s own codemod does not reach. npm i pnpm11-ci-guard javascript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/pnpm11-ci-guard">pnpm11-ci-guard</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">Detect and fix pnpm v11 silent-failure patterns in Dockerfiles and GitHub Actions workflows, the half of the migration pnpm&#x27;s own codemod does not reach.</span></div><div class="install-chip"><code>npm i pnpm11-ci-guard</code><button type="button" class="copy-btn" data-copy="npm i pnpm11-ci-guard" aria-label="Copy npm i pnpm11-ci-guard" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">84</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:6%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="cargo-witness" data-weekly="72" data-updated="2027-01-02" data-search="cargo-witness detect rust supply-chain attacks by diffing published crate artifacts against their git source (attested/exact-commit). cli + daemon + github action. npm i cargo-witness javascript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/cargo-witness">cargo-witness</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">Detect Rust supply-chain attacks by diffing published crate artifacts against their git source (attested/exact-commit). CLI + daemon + GitHub Action.</span></div><div class="install-chip"><code>npm i cargo-witness</code><button type="button" class="copy-btn" data-copy="npm i cargo-witness" aria-label="Copy npm i cargo-witness" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">72</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:5%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="agent-plugins-conformance-kit" data-weekly="54" data-updated="2027-01-02" data-search="agent-plugins-conformance-kit conformance test suite for agent plugins 1.0.0 client loaders: 133 real plugin fixtures, a runner, and an adapter contract. npm i agent-plugins-conformance-kit typescript npm 2027-01-02"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/agent-plugins-conformance-kit">agent-plugins-conformance-kit</a><span class="pkg-tag">TypeScript</span><span class="pkg-date">2027-01-02</span></div><span class="pkg-desc">Conformance test suite for Agent Plugins 1.0.0 client loaders: 133 real plugin fixtures, a runner, and an adapter contract.</span></div><div class="install-chip"><code>npm i agent-plugins-conformance-kit</code><button type="button" class="copy-btn" data-copy="npm i agent-plugins-conformance-kit" aria-label="Copy npm i agent-plugins-conformance-kit" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">54</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:4%"></span></span></div></div>
+<div class="pkg-row semantic-row" data-eco="npm" data-name="pal-schema-collect" data-weekly="42" data-updated="2027-01-01" data-search="pal-schema-collect palsc validates palschema schema generator output and submits it to palschema-hub as an automated github pr. npm i pal-schema-collect javascript npm 2027-01-01"><div class="pkg-main"><div class="pkg-top"><a class="pkg-name" href="https://github.com/Booyaka101/pal-schema-collect">pal-schema-collect</a><span class="pkg-tag">JavaScript</span><span class="pkg-date">2027-01-01</span></div><span class="pkg-desc">palsc validates PalSchema Schema Generator output and submits it to palschema-hub as an automated GitHub PR.</span></div><div class="install-chip"><code>npm i pal-schema-collect</code><button type="button" class="copy-btn" data-copy="npm i pal-schema-collect" aria-label="Copy npm i pal-schema-collect" title="Copy install command"><svg class="copy-ico" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M3 10.5H2.5A1 1 0 0 1 1.5 9.5v-7A1 1 0 0 1 2.5 1.5h7a1 1 0 0 1 1 1V3" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></button></div><div class="pkg-weekly"><span class="weekly-num">42</span><span class="weekly-track" aria-hidden="true"><span class="weekly-fill" style="width:3%"></span></span></div></div>
+</div>
+<div class="empty-state hidden" id="empty-state"><span>No packages match the active filter.</span><button type="button" class="bar-btn" id="clear-filter">Clear filter</button></div>
+</div>
+<p class="sec-hint" style="margin:8px 2px 0">6,873 weekly installs (includes CI and mirrors).</p>
+</section>
+<section class="index-section" data-section="overview" id="team-monitoring">
+<div class="sec-head"><h2 class="sec-title">03 / TEAM MONITORING</h2><span class="sec-hint">early access</span></div>
+<div class="callout-panel">
+<div class="callout-body">
+<div class="callout-title-row"><h3 class="callout-title">Team monitoring</h3><span class="status-pill status-accent">$19/mo per org</span></div>
+<p class="callout-text">Per-PR CI catches changes you commit, not changes shipped upstream between commits. Get Slack, Discord, or webhook alerts when a locked npm dependency gains an install script or <code>binding.gyp</code> channel (<code>npm-script-lens</code>), or when GitHub updates <code>runner-images</code> under your workflows (<code>runner-drift</code>).</p>
+</div>
+<div class="callout-actions"><a class="bar-btn bar-btn-primary" href="https://github.com/Booyaka101/booyaka101.github.io/issues/new?title=Team+monitoring+early+access&amp;body=Org+or+repo%3A%0AAlert+target+%28Slack+%2F+Discord+%2F+webhook+%2F+email%29%3A%0AChecks+%28npm-script-lens+%2F+runner-drift%29%3A">Request on GitHub</a><a class="bar-btn" href="mailto:cbosch101@gmail.com?subject=Team%20monitoring%20early%20access&amp;body=Org%20or%20repo%3A%0AAlert%20target%20%28Slack%20%2F%20Discord%20%2F%20webhook%20%2F%20email%29%3A%0AChecks%20%28npm-script-lens%20%2F%20runner-drift%29%3A">Email</a></div>
+</div>
+</section>
+<section class="index-section" data-section="overview" id="upstream"><div class="sec-head"><h2 class="sec-title">04 / UPSTREAM</h2><span class="sec-hint">2 open PRs</span></div><div class="ledger-panel"><div class="note-row semantic-row" data-severity="ok"><div><p>When I depend on something and hit a real bug, I send the fix back. <strong>1 merged pull request across 1 project</strong>. 2 more open.</p><div class="chip-row"><span class="pkg-tag">nvim-lspconfig</span></div></div><a class="bar-btn" href="https://github.com/issues?q=author%3ABooyaka101+is%3Apr">Every PR opened</a></div></div></section>
+</main>
+<footer class="radar-footer" data-hide-embed>
+<span>Christo Bosch / Booyaka101</span>
+<div class="footer-links"><a href="https://github.com/Booyaka101">GitHub</a><span class="footer-sep" aria-hidden="true">/</span><a href="https://www.npmjs.com/~booyaka">npm</a><span class="footer-sep" aria-hidden="true">/</span><a href="https://github.com/sponsors/Booyaka101">Sponsor</a><span class="footer-sep" aria-hidden="true">/</span><a href="https://github.com/Booyaka101/Booyaka101">Source data</a><span class="footer-sep" aria-hidden="true">/</span><span>Zero CDN</span></div>
+</footer>
+<div class="drawer-scrim hidden" id="drawer-scrim"></div>
+<aside class="slide-drawer" id="snapshot-drawer" role="dialog" aria-modal="true" aria-label="Snapshot metadata" aria-hidden="true">
+<div class="drawer-head"><h2>Snapshot Metadata</h2><button type="button" class="icon-btn" id="drawer-close" aria-label="Close snapshot drawer">&times;</button></div>
+<div class="drawer-summary"><div class="drawer-stat"><span class="drawer-stat-k">Rebuilt</span><span class="drawer-stat-v">2027-01-02</span></div><div class="drawer-stat"><span class="drawer-stat-k">Packages</span><span class="drawer-stat-v">18</span></div></div>
+<div class="drawer-body"><div class="sec-head"><h3 class="sec-title">Build Ledger</h3></div><pre class="code-pre">author: Christo Bosch (Booyaka101)
+rebuilt: 2027-01-02
+radars: 3
+packages: 18
+weekly_installs: 6,873
+hacs: 9,020 scanned (core 2027.2)
+upstream_prs: 1 merged, 2 open
+source: https://raw.githubusercontent.com/Booyaka101/Booyaka101/main/data/figures.json</pre></div></aside>
+<div class="shortcuts-popover hidden" id="shortcuts-popover" role="dialog" aria-label="Keyboard shortcuts"><h2><span>Shortcuts</span><button type="button" class="icon-btn" id="shortcuts-close" aria-label="Close shortcuts">&times;</button></h2><div class="shortcut-row"><span>Filter packages</span><kbd>/</kbd></div><div class="shortcut-row"><span>Toggle shortcuts</span><kbd>?</kbd></div><div class="shortcut-row"><span>Close drawer or popover</span><kbd>Esc</kbd></div></div>
+<script>(function () {
+  "use strict";
+
+  var themeBtn = document.getElementById("theme-toggle");
+  var iconSun = document.getElementById("icon-sun");
+  var iconMoon = document.getElementById("icon-moon");
+
+  function writeStorage(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+  function currentTheme() {
+    var t = document.documentElement.dataset.theme;
+    if (t === "dark" || t === "light") { return t; }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark" : "light";
+  }
+  function syncThemeUI() {
+    var dark = currentTheme() === "dark";
+    if (iconSun) { iconSun.classList.toggle("hidden", !dark); }
+    if (iconMoon) { iconMoon.classList.toggle("hidden", dark); }
+    if (themeBtn) {
+      themeBtn.title = dark ? "Switch to Pure Paper (light)" : "Switch to Crisp Obsidian (dark)";
+    }
+  }
+  syncThemeUI();
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      writeStorage("booyaka:theme", next);
+      syncThemeUI();
+    });
+  }
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin) { return; }
+    var msg = ev.data;
+    if (msg && msg.type === "booyaka:theme" && (msg.theme === "dark" || msg.theme === "light")) {
+      document.documentElement.dataset.theme = msg.theme;
+      syncThemeUI();
+    }
+  });
+
+  // View tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".mode-tab"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-section]"));
+  var activeTab = "all";
+  function setTab(target) {
+    activeTab = target;
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === target;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    sections.forEach(function (sec) {
+      var group = sec.dataset.section;
+      var show = target === "all" || group === target;
+      sec.classList.toggle("hidden", !show);
+    });
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () { setTab(tab.dataset.tab || "all"); });
+  });
+
+  // Package filter + sort
+  var pkgList = document.getElementById("pkg-list");
+  var pkgRows = pkgList ? Array.prototype.slice.call(pkgList.querySelectorAll(".pkg-row")) : [];
+  var searchInput = document.getElementById("search-input");
+  var matchCount = document.getElementById("match-count");
+  var emptyState = document.getElementById("empty-state");
+  var clearBtn = document.getElementById("clear-filter");
+  var activeEco = "all";
+  var activeSort = "weekly";
+
+  function applyPkgFilters() {
+    if (!pkgList) { return; }
+    var q = searchInput ? (searchInput.value || "").trim().toLowerCase() : "";
+    var visible = 0;
+    pkgRows.forEach(function (row) {
+      var eco = row.dataset.eco || "npm";
+      var okEco = activeEco === "all" || eco === activeEco;
+      var okText = !q || (row.dataset.search || "").indexOf(q) !== -1;
+      var show = okEco && okText;
+      row.classList.toggle("hidden", !show);
+      if (show) { visible += 1; }
+    });
+    if (matchCount) {
+      matchCount.textContent = visible + " of " + pkgRows.length + " visible";
+    }
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", visible > 0);
+    }
+  }
+
+  function applyPkgSort() {
+    if (!pkgList) { return; }
+    var sorted = pkgRows.slice().sort(function (a, b) {
+      if (activeSort === "name") {
+        return (a.dataset.name || "").localeCompare(b.dataset.name || "");
+      }
+      if (activeSort === "updated") {
+        return (b.dataset.updated || "").localeCompare(a.dataset.updated || "");
+      }
+      return Number(b.dataset.weekly || 0) - Number(a.dataset.weekly || 0);
+    });
+    sorted.forEach(function (row) { pkgList.appendChild(row); });
+  }
+
+  function setSegActive(selector, getVal, target) {
+    document.querySelectorAll(selector).forEach(function (b) {
+      var on = (getVal(b) || "") === target;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  document.querySelectorAll("[data-eco-filter]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeEco = btn.dataset.ecoFilter || "all";
+      setSegActive("[data-eco-filter]", function (b) { return b.dataset.ecoFilter || "all"; }, activeEco);
+      applyPkgFilters();
+    });
+  });
+
+  document.querySelectorAll("[data-sort]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeSort = btn.dataset.sort || "weekly";
+      setSegActive("[data-sort]", function (b) { return b.dataset.sort || "weekly"; }, activeSort);
+      applyPkgSort();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyPkgFilters);
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      if (searchInput) { searchInput.value = ""; searchInput.focus(); }
+      activeEco = "all";
+      setSegActive("[data-eco-filter]", function (b) { return b.dataset.ecoFilter || "all"; }, "all");
+      applyPkgFilters();
+    });
+  }
+
+  // Copy install commands
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cmd = btn.dataset.copy || "";
+      if (!cmd) { return; }
+      function markCopied() {
+        btn.classList.add("copied");
+        btn.setAttribute("title", "Copied");
+        window.setTimeout(function () {
+          btn.classList.remove("copied");
+          btn.setAttribute("title", "Copy install command");
+        }, 1200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(markCopied, function () {});
+      }
+    });
+  });
+
+  // Snapshot slide-over drawer
+  var scrim = document.getElementById("drawer-scrim");
+  var drawer = document.getElementById("snapshot-drawer");
+  function setDrawer(open) {
+    if (!scrim || !drawer) { return; }
+    scrim.classList.toggle("hidden", !open);
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+  }
+  var openSummary = document.getElementById("open-summary");
+  var closeSummary = document.getElementById("drawer-close");
+  if (openSummary) { openSummary.addEventListener("click", function () { setDrawer(true); }); }
+  if (closeSummary) { closeSummary.addEventListener("click", function () { setDrawer(false); }); }
+  if (scrim) { scrim.addEventListener("click", function () { setDrawer(false); }); }
+
+  // Shortcuts popover & keyboard handling
+  var shortcutsPop = document.getElementById("shortcuts-popover");
+  function toggleShortcuts(force) {
+    if (!shortcutsPop) { return; }
+    var next = typeof force === "boolean" ? force : shortcutsPop.classList.contains("hidden");
+    shortcutsPop.classList.toggle("hidden", !next);
+  }
+  var scOpen = document.getElementById("shortcuts-toggle");
+  var scClose = document.getElementById("shortcuts-close");
+  if (scOpen) { scOpen.addEventListener("click", function () { toggleShortcuts(); }); }
+  if (scClose) { scClose.addEventListener("click", function () { toggleShortcuts(false); }); }
+
+  document.addEventListener("keydown", function (ev) {
+    var tag = (ev.target && ev.target.tagName) || "";
+    var editing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    if (ev.key === "Escape") {
+      setDrawer(false);
+      toggleShortcuts(false);
+      if (editing && ev.target && ev.target.blur) { ev.target.blur(); }
+      return;
+    }
+    if (!editing && ev.key === "/" && searchInput) {
+      ev.preventDefault();
+      if (activeTab === "answers") { setTab("packages"); }
+      searchInput.focus();
+      searchInput.select();
+    } else if (!editing && ev.key === "?") {
+      ev.preventDefault();
+      toggleShortcuts();
+    }
+  });
+})();</script>
+</body></html>
