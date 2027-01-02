@@ -566,7 +566,7 @@ code {
 .radar-main {
   max-width: 1116px;
   margin: 0 auto;
-  padding: 20px 18px 48px;
+  padding: 20px 18px 36px;
 }
 .index-section { margin-bottom: 28px; }
 .index-section:last-of-type { margin-bottom: 0; }
@@ -1068,8 +1068,10 @@ html[data-theme="light"] .hero-img-dark { display: none; }
 
 /* Footer */
 .radar-footer {
-  margin-top: 36px;
-  padding-top: 14px;
+  width: calc(100% - 36px);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 0 36px;
   border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
@@ -1160,6 +1162,7 @@ html[data-theme="light"] .hero-img-dark { display: none; }
   font-size: 11.5px;
   line-height: 1.6;
   overflow-x: auto;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
   color: var(--ink-2);
 }
@@ -1352,14 +1355,18 @@ APP_SCRIPT = """
     sorted.forEach(function (row) { pkgList.appendChild(row); });
   }
 
+  function setSegActive(selector, getVal, target) {
+    document.querySelectorAll(selector).forEach(function (b) {
+      var on = (getVal(b) || "") === target;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
   document.querySelectorAll("[data-eco-filter]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       activeEco = btn.dataset.ecoFilter || "all";
-      document.querySelectorAll("[data-eco-filter]").forEach(function (b) {
-        var on = (b.dataset.ecoFilter || "all") === activeEco;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
+      setSegActive("[data-eco-filter]", function (b) { return b.dataset.ecoFilter || "all"; }, activeEco);
       applyPkgFilters();
     });
   });
@@ -1367,11 +1374,7 @@ APP_SCRIPT = """
   document.querySelectorAll("[data-sort]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       activeSort = btn.dataset.sort || "weekly";
-      document.querySelectorAll("[data-sort]").forEach(function (b) {
-        var on = (b.dataset.sort || "weekly") === activeSort;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
+      setSegActive("[data-sort]", function (b) { return b.dataset.sort || "weekly"; }, activeSort);
       applyPkgSort();
     });
   });
@@ -1383,11 +1386,7 @@ APP_SCRIPT = """
     clearBtn.addEventListener("click", function () {
       if (searchInput) { searchInput.value = ""; searchInput.focus(); }
       activeEco = "all";
-      document.querySelectorAll("[data-eco-filter]").forEach(function (b) {
-        var on = (b.dataset.ecoFilter || "all") === "all";
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
+      setSegActive("[data-eco-filter]", function (b) { return b.dataset.ecoFilter || "all"; }, "all");
       applyPkgFilters();
     });
   }
@@ -1764,6 +1763,7 @@ def render(fig: dict, rows: list[dict], stamp: str) -> str:
     if up.get("merged"):
         top_repos = [repo.split("/")[-1] for repo, _ in (up.get("top") or [])[:8]]
         chips = "".join(f'<span class="pkg-tag">{escape(name)}</span>' for name in top_repos)
+        chips_html = f'<div class="chip-row">{chips}</div>' if chips else ""
         out.append(
             f'<section class="index-section" data-section="overview" id="upstream">'
             f'<div class="sec-head"><h2 class="sec-title">{sec_num:02d} / UPSTREAM</h2>'
@@ -1774,7 +1774,7 @@ def render(fig: dict, rows: list[dict], stamp: str) -> str:
             f"<strong>{plural(up['merged'], 'merged pull request')} across "
             f"{plural(up['projects'], 'project')}</strong>. "
             f"{up.get('open', 0)} more open.</p>"
-            f'{f"<div class=chip-row>{chips}</div>" if chips else ""}'
+            f"{chips_html}"
             "</div>"
             f'<a class="bar-btn" href="https://github.com/issues?q=author%3A{USER}+is%3Apr">'
             "Every PR opened</a>"
